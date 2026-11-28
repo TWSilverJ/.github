@@ -37,7 +37,9 @@ ProjectWorkflow 是規範，本儲存庫是規範的實作。
 
 ### 來源
 
-範本取自 ProjectWorkflow 的 commit [82a52b4](https://github.com/TWSilverJ/ProjectWorkflow/tree/82a52b4/.github)，內容不做修改。
+範本依 ProjectWorkflow 規範撰寫，由本儲存庫維護正本。範本只在本儲存庫修改。
+
+初版取自 ProjectWorkflow 的 commit [82a52b4](https://github.com/TWSilverJ/ProjectWorkflow/tree/82a52b4/.github)。
 
 ### 套用條件
 
@@ -50,11 +52,11 @@ ProjectWorkflow 是規範，本儲存庫是規範的實作。
 
 ### 更新方式
 
-ProjectWorkflow 的範本變更合併後，以新的 commit 重新取用：
+範本依以下順序更新：
 
-1. 以 ProjectWorkflow 新的 commit 中的 `.github/ISSUE_TEMPLATE/` 與 `.github/pull_request_template.md`，取代本儲存庫 `.github/` 中的對應檔案，內容不做修改。來源已刪除的範本，本儲存庫也一併刪除。
-2. 將「來源」中的 commit 改為新的 commit。
-3. 以 PR 提交，合併後生效。
+1. 調整會改變範本應包含的內容時，先在 ProjectWorkflow 合併規範的變更。
+2. 在本儲存庫建立議題，說明要調整的範本。
+3. 修改範本，以 PR 提交，合併後生效。
 
 ## 標籤
 
