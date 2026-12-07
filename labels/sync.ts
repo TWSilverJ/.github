@@ -670,9 +670,6 @@ export function main(argv: string[], github: GitHubApi = new GhCli()): number {
   return totals.get("conflict") ? 2 : 0;
 }
 
-if (
-  process.argv[1] &&
-  resolve(process.argv[1]) === fileURLToPath(import.meta.url)
-) {
+if (import.meta.main) {
   process.exitCode = main(process.argv.slice(2));
 }
