@@ -64,8 +64,8 @@ ProjectWorkflow 是規範，本儲存庫是規範的實作。
 | -------------------------------------------------------- | ---------------------------------------- |
 | [`labels/labels.json`](labels/labels.json)               | 標籤定義檔。                             |
 | [`labels/labels.schema.json`](labels/labels.schema.json) | 定義檔的 JSON Schema，供編輯器檢查格式。 |
-| [`labels/sync.py`](labels/sync.py)                       | 同步腳本。                               |
-| [`labels/test_sync.py`](labels/test_sync.py)             | 同步腳本的單元測試。                     |
+| [`labels/sync.ts`](labels/sync.ts)                       | 同步腳本。                               |
+| [`labels/sync.test.ts`](labels/sync.test.ts)             | 同步腳本的單元測試。                     |
 
 ### 定義檔
 
@@ -88,29 +88,31 @@ ProjectWorkflow 是規範，本儲存庫是規範的實作。
 
 - 新名稱與別名同時存在、或多個別名同時存在時，無法自動合併，腳本列為「衝突」並略過，需要在議題中說明遷移方式後手動處理。
 - 議題設定類型失敗時，不刪除該標籤，避免資訊遺失。
-- 刪除標籤無法復原。設定議題類型會在議題時間軸留下紀錄，並通知訂閱者。
+- 刪除標籤會從所有議題與 PR 移除，視為無法復原。以同名重新建立標籤時，GitHub 可能讓原本貼過的議題重新出現該標籤，但這不是正式的復原方式，不可依賴；停用的標籤刪除後，不要再建立同名標籤。
+- 設定議題類型會在議題時間軸留下紀錄，並通知訂閱者。
+- 剛貼上或移除標籤後，GitHub 的查詢結果可能延遲數十秒才反映，試跑的議題數也會跟著延遲。正式轉換前，避免同時調整相關議題的標籤。
 
 ### 執行同步
 
 需要：
 
-- Python 3.10 以上，只使用標準函式庫，不需要安裝其他套件。
+- [Node.js](https://nodejs.org/) 26 LTS 以上。腳本以 TypeScript 撰寫，由 Node.js 內建的型別剝除直接執行，不需要編譯，也不需要 `npm install`；只使用 Node.js 內建模組。
 - [GitHub CLI](https://cli.github.com/) 2.40.0 以上，並以 `gh auth login` 登入有權限的帳號。
 
-腳本所有的 API 都經 `gh api` 呼叫，使用執行者自己的 gh 登入，不讀取、不保存權杖。Windows、Linux、macOS 都可以執行；Windows 上把 `python3` 換成 `python` 或 `py`。
+腳本所有的 API 都經 `gh api` 呼叫，使用執行者自己的 gh 登入，不讀取、不保存權杖。Windows、Linux、macOS 都可以執行。
 
 ```sh
 # 試跑：只新增、更新使用中的標籤，列出差異，不做任何變更
-python3 labels/sync.py
+node labels/sync.ts
 
 # 試跑：連同停用的標籤，列出要設定的議題類型與要刪除的標籤
-python3 labels/sync.py --remove
+node labels/sync.ts --remove
 
 # 確認差異後，加上 --apply 正式套用
-python3 labels/sync.py --remove --apply
+node labels/sync.ts --remove --apply
 
 # 指定單一儲存庫，例如新建立的儲存庫；可以重複指定
-python3 labels/sync.py --repo TWSilverJ/<儲存庫>
+node labels/sync.ts --repo TWSilverJ/<儲存庫>
 ```
 
 | 參數                   | 說明                                                                       |
@@ -120,6 +122,7 @@ python3 labels/sync.py --repo TWSilverJ/<儲存庫>
 | `--remove`             | 處理停用的標籤。未加上時，停用的標籤列為「略過」。                         |
 | `--apply`              | 正式套用。未加上時只試跑。                                                 |
 | `--definition <檔案>`  | 使用其他定義檔，預設為 `labels/labels.json`。                              |
+| `-h`、`--help`         | 顯示說明。                                                                 |
 
 試跑會依儲存庫列出新增、更新、改名、設定類型、刪除、略過與衝突的項目，以及受影響的議題與 PR 數量。結束代碼：`0` 完成、`1` 發生錯誤、`2` 有衝突。
 
@@ -137,7 +140,7 @@ python3 labels/sync.py --repo TWSilverJ/<儲存庫>
 修改腳本後，執行單元測試：
 
 ```sh
-python3 -m unittest discover -s labels
+node --test labels/sync.test.ts
 ```
 
 ## Dependabot 範本
