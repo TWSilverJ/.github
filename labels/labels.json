@@ -1,0 +1,164 @@
+{
+  "$schema": "./labels.schema.json",
+  "labels": [
+    {
+      "name": "accessibility",
+      "status": "active",
+      "color": "f143ab",
+      "description": "Barrier affecting people with disabilities",
+      "aliases": []
+    },
+    {
+      "name": "bug",
+      "status": "active",
+      "color": "d73a4a",
+      "description": "Something isn't working",
+      "aliases": []
+    },
+    {
+      "name": "documentation",
+      "status": "active",
+      "color": "0075ca",
+      "description": "Improvements or additions to documentation",
+      "aliases": []
+    },
+    {
+      "name": "duplicate",
+      "status": "active",
+      "color": "cfd3d7",
+      "description": "This issue or pull request already exists",
+      "aliases": []
+    },
+    {
+      "name": "enhancement",
+      "status": "active",
+      "color": "a2eeef",
+      "description": "New feature or request",
+      "aliases": []
+    },
+    {
+      "name": "good first issue",
+      "status": "active",
+      "color": "7057ff",
+      "description": "Good for newcomers",
+      "aliases": []
+    },
+    {
+      "name": "help wanted",
+      "status": "active",
+      "color": "008672",
+      "description": "Extra attention is needed",
+      "aliases": []
+    },
+    {
+      "name": "invalid",
+      "status": "active",
+      "color": "e4e669",
+      "description": "This doesn't seem right",
+      "aliases": []
+    },
+    {
+      "name": "question",
+      "status": "active",
+      "color": "d876e3",
+      "description": "Further information is requested",
+      "aliases": []
+    },
+    {
+      "name": "wontfix",
+      "status": "active",
+      "color": "ffffff",
+      "description": "This will not be worked on",
+      "aliases": []
+    },
+    {
+      "name": "議題類別::需求議題",
+      "status": "retired",
+      "conversion": "issue-type",
+      "issueType": "Feature"
+    },
+    {
+      "name": "議題類別::問題回報",
+      "status": "retired",
+      "conversion": "issue-type",
+      "issueType": "Bug"
+    },
+    {
+      "name": "議題類別::技術議題",
+      "status": "retired",
+      "conversion": "issue-type",
+      "issueType": "Task"
+    },
+    {
+      "name": "議題類別::子議題",
+      "status": "retired",
+      "conversion": "issue-type",
+      "issueType": "Task"
+    },
+    {
+      "name": "議題類別::一般議題",
+      "status": "retired",
+      "conversion": "delete"
+    },
+    {
+      "name": "議題類別::資訊安全",
+      "status": "retired",
+      "conversion": "delete"
+    },
+    {
+      "name": "變更類型:feat",
+      "status": "retired",
+      "conversion": "delete"
+    },
+    {
+      "name": "變更類型:fix",
+      "status": "retired",
+      "conversion": "delete"
+    },
+    {
+      "name": "變更類型:docs",
+      "status": "retired",
+      "conversion": "delete"
+    },
+    {
+      "name": "變更類型:style",
+      "status": "retired",
+      "conversion": "delete"
+    },
+    {
+      "name": "變更類型:refactor",
+      "status": "retired",
+      "conversion": "delete"
+    },
+    {
+      "name": "變更類型:perf",
+      "status": "retired",
+      "conversion": "delete"
+    },
+    {
+      "name": "變更類型:test",
+      "status": "retired",
+      "conversion": "delete"
+    },
+    {
+      "name": "變更類型:build",
+      "status": "retired",
+      "conversion": "delete"
+    },
+    {
+      "name": "變更類型:ci",
+      "status": "retired",
+      "conversion": "delete"
+    },
+    {
+      "name": "變更類型:chore",
+      "status": "retired",
+      "conversion": "delete"
+    },
+    {
+      "name": "變更類型:revert",
+      "status": "retired",
+      "conversion": "delete"
+    }
+  ]
+}

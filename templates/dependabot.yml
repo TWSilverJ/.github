@@ -1,0 +1,27 @@
+# Dependabot 設定範本
+#
+# 複製到各儲存庫的 .github/dependabot.yml，依專案使用的套件管理工具保留或新增 updates 項目。
+#
+# - 不設定 labels：保留 Dependabot 預設加上的 dependencies 與生態系標籤，標示由工具產生的 PR。
+# - commit-message.prefix：讓 commit 訊息與 PR 標題以「build: 」開頭，符合 ProjectWorkflow 的類型清單。
+# - 不設定 include: "scope"：類型之後不加範圍，避免標題變成「build(deps): 」。
+# - 有開發相依套件的生態系另外設定 prefix-development，例如 npm、pip、composer。
+#
+# 選項說明：https://docs.github.com/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "build"
+
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "build"
+      prefix-development: "build"
